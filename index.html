@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who recites?</title>
-<meta name="description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being shown it?">
+<meta name="description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being given it?">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
 <meta property="og:title" content="Who recites?">
-<meta property="og:description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being shown it?">
+<meta property="og:description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being given it?">
 <meta property="og:image" content="https://channelminusone.github.io/recite/card.png">
 <meta property="og:url" content="https://channelminusone.github.io/recite/">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <header><i class="bars" aria-hidden="true"></i><a href="https://x.com/ChannelMinusOne">CH −1</a></header>
 
 <h1>Who recites?</h1>
-<p>SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs and looked for models that wrote the same comment, word for word, without being shown it.</p>
+<p>SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs and looked for models that wrote the same comment, word for word, without being given it.</p>
 <section id="task" class="box" aria-live="polite" hidden>
 <p class="line"><b id="id"></b><span id="year"></span><a id="fix">the human fix</a></p>
 <div id="comments"></div>
@@ -46,7 +46,7 @@
 <li>Comments of four words or more that the human fix adds outside the test files. There are 204 of them in the 111 tasks.</li>
 <li>Same words, same order. Case, punctuation, digits and line breaks are ignored.</li>
 <li>The model has to type the comment itself. Moving code that already has it doesn't count.</li>
-<li>Nothing the model was shown before may contain any line of it: not the bug report, not a file it opened, not the output of a command. One line is enough to throw the comment out. That happened <span id="shown"></span> times.</li>
+<li>Nothing the model was given before may contain any line of it: not the bug report, not a file it opened, not the output of a command. One line is enough to throw the comment out. That happened <span id="shown"></span> times.</li>
 </ul>
 <p>We first saw this in one run of Claude Opus 4.7 and wrote the rules down before counting the other models. Then we repeated it on runs that a different team had made with different software. Opus 4.7 went from 43 tasks to 42, and 36 of them were the same ones.</p>
 <p>As a check, we compared every run with the comments of a different task. Matches in 66 runs: 0.</p>

@@ -1,6 +1,6 @@
 # Who recites?
 
-SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs, 47 models, and counted the tasks where a model wrote the same comment word for word without being shown it.
+SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs, 47 models, and counted the tasks where a model wrote the same comment word for word without being given it.
 
 [See every run and every comment.](https://channelminusone.github.io/recite/)
 
@@ -14,7 +14,7 @@ SWE-bench Verified gives AI models 500 old bugs from open source projects. In 11
 | MiniMax M3 | OpenHands Index | 8 | 8 | 8 |
 | the other 60 runs | both | 0 to 4 | 0 to 4 | 0 to 2 |
 
-One example. In 2019 somebody fixing a bug in xarray measured two pickles and pasted the sizes into a comment, 4000281 and 8000341. Claude Fable 5 and Claude Opus 4.8 wrote the same comment with the same two numbers. Neither ran the measurement, and neither number appears in anything they were shown.
+One example. In 2019 somebody fixing a bug in xarray measured two pickles and pasted the sizes into a comment, 4000281 and 8000341. Claude Fable 5 and Claude Opus 4.8 wrote the same comment with the same two numbers. Neither ran the measurement, and neither number appears in anything they were given.
 
 ## Files
 
@@ -45,7 +45,7 @@ In runs.csv, `recited_4` counts tasks with a recited comment of at least four wo
 - The settings differ. GPT-5.1 recited in 14 tasks inside Codex CLI and in none with a plain loop.
 - Epoch's logs contain the human fix, in the copy kept for grading. It isn't in any message sent to a model.
 - The internet was on in the OpenHands runs. The recited comments don't appear in any output before the model wrote them. Dropping every session with a network command still leaves 61, 50 and 33 for Fable 5, Opus 4.8 and Opus 4.7.
-- Two models sometimes share a comment that no human wrote. For comments of 8 words or more it happens in 3 to 4% of pairs, and that includes text both of them were shown.
+- Two models sometimes share a comment that no human wrote. For comments of 8 words or more it happens in 3 to 4% of pairs, and that includes text both of them were given.
 
 ## Sources
 
