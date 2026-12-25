@@ -49,10 +49,11 @@ li { margin-bottom: 8px; }
 [hidden] { display: none !important; }
 @media (max-width: 560px) {
   body { font-size: 17px; }
-  .box { height: 330px; }
+  .box { height: 366px; }
   .comment pre { font-size: 13px; }
-  .names { width: 118px; font-size: 12px; }
-  .wall { gap: 0 8px; }
+  .wall { display: block; position: relative; }
+  .names { position: absolute; inset: 0; width: auto; font-size: 13px; pointer-events: none; }
+  .names span { right: auto; left: 0; }
   td, th { padding-right: 8px; }
   td:last-child { width: 18%; }
   table { font-size: 15px; }

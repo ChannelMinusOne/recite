@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const BIG = 20, SMALL = 4, GAP = 2, THIN = 1;   // row heights and gaps, in pixels
+const LABEL = 19;                                // room for a name above its row on phones
+const phone = matchMedia("(max-width: 560px)");
 const state = { words: 4, task: 0, runs: [], tasks: [] };
 
 const short = id => id.split("__")[1];
@@ -34,6 +36,7 @@ function layout() {
   state.runs.forEach((run, i) => {
     const h = i < state.big ? BIG : SMALL;
     if (i === state.big) y += 12;
+    if (phone.matches && i <= state.big) y += LABEL;
     run.y = y; run.h = h;
     y += h + (i < state.big ? GAP : THIN);
   });
@@ -59,10 +62,10 @@ function wall() {
     const text = label(run) === last ? "again, other team" : label(run);
     last = label(run);
     const s = make("span", { className: "top", textContent: text }, names);
-    s.style.top = run.y + run.h / 2 + "px";
+    s.style.top = (phone.matches ? run.y - LABEL / 2 : run.y + run.h / 2) + "px";
   });
-  const rest = make("span", { textContent: `${state.runs.length - state.big} other runs` }, names);
-  rest.style.top = (state.runs[state.big].y + state.height) / 2 + "px";
+  const rest = make("span", { textContent: `${state.runs.length - state.big} other runs` }, names), first = state.runs[state.big].y;
+  rest.style.top = (phone.matches ? first - LABEL / 2 : (first + state.height) / 2) + "px";
 }
 
 function table() {
@@ -118,7 +121,9 @@ function pointer(event) {
   const y = (event.clientY - box.top) * state.height / box.height;
   const x = Math.floor((event.clientX - box.left) / box.width * state.tasks.length);
   readout(state.runs.findLast(r => r.y <= y) ?? state.runs[0]);
-  if (event.type === "click") show(Math.max(0, Math.min(state.tasks.length - 1, x)));
+  if (event.type !== "click") return;
+  show(Math.max(0, Math.min(state.tasks.length - 1, x)));
+  $("task").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function setWords(n) {
@@ -142,6 +147,7 @@ async function start() {
   const asked = fromHash(), first = tasks.findIndex(t => short(t.task) === "xarray-3095");
   state.task = asked >= 0 ? asked : first;
   setWords(4);
+  phone.addEventListener("change", () => { layout(); setWords(state.words); });
   $("cells").addEventListener("pointermove", pointer);
   $("cells").addEventListener("click", pointer);
   $("next").onclick = () => show(state.task + 1);
