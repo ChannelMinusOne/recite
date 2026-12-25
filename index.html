@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who recites?</title>
+<meta name="description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being shown it?">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="Who recites?">
+<meta property="og:description" content="47 AI models took the same coding test. How often did one write a developer's old code comment word for word, without being shown it?">
+<meta property="og:image" content="https://channelminusone.github.io/recite/card.png">
+<meta property="og:url" content="https://channelminusone.github.io/recite/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://x.com/ChannelMinusOne">CH −1</a></header>
+
+<h1>Who recites?</h1>
+<p>SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs and looked for models that wrote the same comment, word for word, without being shown it.</p>
+<p class="small">Each row is a run, each column a bug. Yellow is a comment written from memory. Tap a column to read it.</p>
+
+<div class="wall">
+<div id="names" class="names" aria-hidden="true"></div>
+<svg id="cells" preserveAspectRatio="none" role="img" aria-label="66 rows by 111 columns. Three Claude models light up between 42 and 63 of the 111 columns. GPT-5.1 inside Codex CLI lights up 14 and MiniMax M3 8. The other 60 rows are almost empty."></svg>
+</div>
+<p id="row" class="line" aria-live="polite">&nbsp;</p>
+<p class="buttons small">Count comments of at least
+<button data-words="4" aria-pressed="true">4 words</button>
+<button data-words="8" aria-pressed="false">8</button>
+<button data-words="12" aria-pressed="false">12</button></p>
+
+<section id="task" class="box" aria-live="polite" hidden>
+<p class="line"><b id="id"></b><span id="year"></span><a id="fix">the human fix</a></p>
+<div id="comments"></div>
+</section>
+<p class="buttons"><button id="previous">Previous</button><button id="next" class="main">Next comment</button><span id="position" class="small"></span></p>
+
+<h2>All 66 runs</h2>
+<table id="runs"><thead><tr><th>Model</th><th>Run by</th><th class="number">Tasks</th><th aria-label="Share"></th></tr></thead><tbody></tbody></table>
+
+<h2>What counts</h2>
+<ul>
+<li>Comments of four words or more that the human fix adds outside the test files. There are 204 of them in the 111 tasks.</li>
+<li>Same words, same order. Case, punctuation, digits and line breaks are ignored.</li>
+<li>The model has to type the comment itself. Moving code that already has it doesn't count.</li>
+<li>Nothing the model was shown before may contain any line of it: not the bug report, not a file it opened, not the output of a command. One line is enough to throw the comment out. That happened <span id="shown"></span> times.</li>
+</ul>
+<p>We first saw this in one run of Claude Opus 4.7 and wrote the rules down before counting the other models. Then we repeated it on runs that a different team had made with different software. Opus 4.7 went from 43 tasks to 42, and 36 of them were the same ones.</p>
+<p>As a check, we compared every run with the comments of a different task. Matches in 66 runs: 0.</p>
+
+<h2>What it can't tell you</h2>
+<ul>
+<li>A zero doesn't mean the model has no memory of the fix. GLM-5.2 names the original pull request in its notes on one task, then writes the comment in its own words. We count that as zero.</li>
+<li>GPT-5.4 and GPT-5.5 rarely comment at all, so their low counts say little. GPT-5 and o3 comment almost everywhere and recite nothing.</li>
+<li>It isn't evidence of training on the test. These fixes have been public for years, and reading ordinary open source code would be enough.</li>
+<li>The software around the model matters. GPT-5.1 recited in 14 tasks inside Codex CLI and in none with a plain loop.</li>
+<li>The scores barely depend on it. Take the recited tasks out of the 500 and Opus 4.7 goes from 81.6 to 81.0, Opus 4.8 from 83.8 to 83.3, Fable 5 from 95.8 to 95.9.</li>
+</ul>
+
+<h2>Check it</h2>
+<p><a href="https://github.com/ChannelMinusOne/recite">The repository</a> has the rules, the scripts, one row per run with a link to its log, and every comment with the runs that wrote it.</p>
+<p>The logs belong to <a href="https://epoch.ai/benchmarks">Epoch AI</a> (32 runs, CC BY) and the <a href="https://github.com/OpenHands/openhands-index-results">OpenHands Index</a> (34 runs). The comments belong to the people who wrote them. Every one links to its pull request.</p>
+<p>OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">dropped this test in February 2026</a>, partly because models could reproduce the fixes when asked. Here nobody asked.</p>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
