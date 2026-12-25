@@ -49,7 +49,7 @@ li { margin-bottom: 8px; }
 [hidden] { display: none !important; }
 @media (max-width: 560px) {
   body { font-size: 17px; }
-  .box { height: 366px; }
+  .box { height: 400px; }
   .comment pre { font-size: 13px; }
   .wall { display: block; position: relative; }
   .names { position: absolute; inset: 0; width: auto; font-size: 13px; pointer-events: none; }
