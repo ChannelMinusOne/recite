@@ -36,6 +36,8 @@ The logs are large, so collecting all 66 takes hours. To check one run, put its 
 
 In runs.csv, `recited_4` counts tasks with a recited comment of at least four words and `of_4` is how many tasks could have had one. `comments_shown_before` counts comments that the model wrote after at least one line of them had appeared in its session. Those are left out.
 
+Correction, December 26: `passed` said 0 for the twelve OpenHands runs from January. Their list of results sits in a file with another name and our script missed it. The script and the column are fixed. No other number used it.
+
 ## Before you quote it
 
 - Zero doesn't mean no memory. A model that says the same thing in its own words scores zero.

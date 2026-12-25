@@ -187,8 +187,10 @@ def openhands(run, wanted):
     with tarfile.open(fileobj=stream, mode="r|gz") as archive:
         for member in archive:
             name = member.name.rsplit("/", 1)[-1]
-            if name == "output.report.json":
-                solved = set(json.load(archive.extractfile(member))["resolved_ids"])
+            if name in ("output.report.json", "report.json") and member.size < 5e6:
+                report = json.load(archive.extractfile(member))
+                if "resolved_ids" in report:   # the January runs keep this list in a plain report.json
+                    solved = set(report["resolved_ids"])
             elif name == "output.jsonl":
                 for line in archive.extractfile(member):
                     task = re.search(rb'"instance_id":\s*"([^"]+)"', line)
