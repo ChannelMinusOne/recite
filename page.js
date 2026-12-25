@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const BIG = 20, SMALL = 5, GAP = 2, THIN = 1;   // row heights and gaps, in pixels
+const BIG = 20, SMALL = 4, GAP = 2, THIN = 1;   // row heights and gaps, in pixels
 const state = { words: 4, task: 0, runs: [], tasks: [] };
 
 const short = id => id.split("__")[1];
@@ -18,10 +18,14 @@ function by(run) {
   return run.run_by === "Epoch AI" ? "Epoch AI" : "OpenHands";
 }
 
-// Models that show up twice get the name of the team that ran them.
-function fullLabel(run) {
-  const twin = state.runs.some(r => r !== run && label(r) === label(run));
-  return label(run) + (twin ? `, ${by(run)} run` : "");
+// Names of the models behind some runs. A model that ran more than once says how often it did it.
+function writers(ids) {
+  const names = [...new Set(ids.map(i => label(state.runs[i])))].map(name => {
+    const all = state.runs.filter(r => label(r) === name), n = all.filter(r => ids.includes(r.id)).length;
+    if (all.length === 1) return name;
+    return `${name} (${n < all.length ? `${n} of ${all.length} runs` : n === 2 ? "both runs" : `all ${n} runs`})`;
+  });
+  return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names.at(-1);
 }
 
 function layout() {
@@ -69,17 +73,13 @@ function table() {
   for (const run of sorted) {
     const tr = make("tr", {}, body);
     const name = make("td", { textContent: run.model }, tr);
-    const extra = [run.tool === "Codex CLI" && "in Codex CLI", run.setting].filter(Boolean).join(", ");
+    const extra = [run.tool === "Codex CLI" && "in Codex CLI", run.setting && run.setting + " effort"].filter(Boolean).join(", ");
     if (extra) name.append(" ", make("small", { textContent: extra }));
     make("td", { textContent: by(run) }, tr);
     make("td", { className: "number", textContent: `${run["recited_" + n]} of ${run["of_" + n]}` }, tr);
     const bar = draw("svg", { viewBox: "0 0 60 9", preserveAspectRatio: "none", "aria-hidden": "true" }, make("td", {}, tr));
     draw("rect", { width: 100 * share(run), height: 9 }, bar);
   }
-}
-
-function sentence(names) {
-  return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names.at(-1);
 }
 
 function show(index, keepHash) {
@@ -91,12 +91,12 @@ function show(index, keepHash) {
   $("fix").href = `https://github.com/${task.repo}/pull/${task.pr}`;
   const list = $("comments");
   list.replaceChildren();
+  $("task").scrollTop = 0;
   for (const comment of task.comments) {
     const counts = comment.words >= state.words, lit = counts && comment.runs.length > 0;
     const div = make("div", { className: "comment" + (lit ? " lit" : "") }, list);
     make("pre", { textContent: comment.lines.map(l => ("# " + l).trimEnd()).join("\n") }, div);
-    const who = comment.runs.map(i => fullLabel(state.runs[i]));
-    make("p", { textContent: !counts ? `Only ${comment.words} words, not counted at this setting.` : lit ? "Word for word: " + sentence(who) : "Nobody wrote this one." }, div);
+    make("p", { textContent: !counts ? `Only ${comment.words} words, not counted at this setting.` : lit ? "Word for word: " + writers(comment.runs) : "Nobody wrote this one." }, div);
   }
   state.pick.setAttribute("x", state.task);
   const known = state.tasks.filter(t => t.comments.some(c => c.runs.length)).length;
@@ -107,7 +107,8 @@ function show(index, keepHash) {
 function readout(run) {
   const p = $("row"), n = state.words;
   p.replaceChildren();
-  make("b", { textContent: fullLabel(run) }, p);
+  make("b", { textContent: label(run) }, p);
+  make("span", { textContent: `run by ${by(run)}` }, p);
   make("span", { textContent: `${run["recited_" + n]} of ${run["of_" + n]} tasks` }, p);
   make("span", { textContent: `test score ${run.score}%` }, p);
 }
@@ -116,9 +117,8 @@ function pointer(event) {
   const box = $("cells").getBoundingClientRect();
   const y = (event.clientY - box.top) * state.height / box.height;
   const x = Math.floor((event.clientX - box.left) / box.width * state.tasks.length);
-  const run = state.runs.findLast(r => r.y <= y) ?? state.runs[0];
-  readout(run);
-  if (event.type === "click" || event.pointerType === "mouse") show(Math.max(0, Math.min(state.tasks.length - 1, x)), event.type !== "click");
+  readout(state.runs.findLast(r => r.y <= y) ?? state.runs[0]);
+  if (event.type === "click") show(Math.max(0, Math.min(state.tasks.length - 1, x)));
 }
 
 function setWords(n) {

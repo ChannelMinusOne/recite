@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://channelminusone.github.io/recite/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?2">
 </head>
 <body>
 <main>
@@ -20,7 +20,12 @@
 
 <h1>Who recites?</h1>
 <p>SWE-bench Verified gives AI models 500 old bugs from open source projects. In 111 of them, the developer who fixed the bug also left a code comment. We went through the logs of 66 public test runs and looked for models that wrote the same comment, word for word, without being shown it.</p>
-<p class="small">Each row is a run, each column a bug. Yellow is a comment written from memory. Tap a column to read it.</p>
+<section id="task" class="box" aria-live="polite" hidden>
+<p class="line"><b id="id"></b><span id="year"></span><a id="fix">the human fix</a></p>
+<div id="comments"></div>
+</section>
+<p class="buttons"><button id="previous">Previous</button><button id="next" class="main">Next comment</button><span id="position" class="small"></span></p>
+<p class="small wide">Each row below is a run, each column a bug. Yellow means the model wrote the comment from memory. Tap a column to read it.</p>
 
 <div class="wall">
 <div id="names" class="names" aria-hidden="true"></div>
@@ -32,11 +37,6 @@
 <button data-words="8" aria-pressed="false">8</button>
 <button data-words="12" aria-pressed="false">12</button></p>
 
-<section id="task" class="box" aria-live="polite" hidden>
-<p class="line"><b id="id"></b><span id="year"></span><a id="fix">the human fix</a></p>
-<div id="comments"></div>
-</section>
-<p class="buttons"><button id="previous">Previous</button><button id="next" class="main">Next comment</button><span id="position" class="small"></span></p>
 
 <h2>All 66 runs</h2>
 <table id="runs"><thead><tr><th>Model</th><th>Run by</th><th class="number">Tasks</th><th aria-label="Share"></th></tr></thead><tbody></tbody></table>
@@ -53,7 +53,7 @@
 
 <h2>What it can't tell you</h2>
 <ul>
-<li>A zero doesn't mean the model has no memory of the fix. GLM-5.2 names the original pull request in its notes on one task, then writes the comment in its own words. We count that as zero.</li>
+<li>A zero doesn't mean the model has no memory of the fix. On one task GLM-5.2 mentions “the actual upstream xarray fix” in its notes, number included, then writes the comment in its own words. That doesn't count here.</li>
 <li>GPT-5.4 and GPT-5.5 rarely comment at all, so their low counts say little. GPT-5 and o3 comment almost everywhere and recite nothing.</li>
 <li>It isn't evidence of training on the test. These fixes have been public for years, and reading ordinary open source code would be enough.</li>
 <li>The software around the model matters. GPT-5.1 recited in 14 tasks inside Codex CLI and in none with a plain loop.</li>
@@ -65,6 +65,6 @@
 <p>The logs belong to <a href="https://epoch.ai/benchmarks">Epoch AI</a> (32 runs, CC BY) and the <a href="https://github.com/OpenHands/openhands-index-results">OpenHands Index</a> (34 runs). The comments belong to the people who wrote them. Every one links to its pull request.</p>
 <p>OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">dropped this test in February 2026</a>, partly because models could reproduce the fixes when asked. Here nobody asked.</p>
 </main>
-<script src="page.js"></script>
+<script src="page.js?2"></script>
 </body>
 </html>
