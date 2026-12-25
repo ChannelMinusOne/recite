@@ -51,6 +51,12 @@ In runs.csv, `recited_4` counts tasks with a recited comment of at least four wo
 
 Logs from [Epoch AI](https://epoch.ai/benchmarks) (CC BY) and the [OpenHands Index](https://github.com/OpenHands/openhands-index-results). Tasks from [SWE-bench Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified). The comments in tasks.json come from the projects themselves and stay under their licenses.
 
-OpenAI showed that models can reproduce these fixes when asked, and [stopped using the test](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) in February 2026. Anthropic reported signs of memorization on some of the problems when it [released Opus 4.7](https://www.anthropic.com/news/claude-opus-4-7). What we add is a count from ordinary runs in which nobody asked.
+## Who saw it before us
+
+- Endor Labs, June 2026. Reviewing coding agents on a benchmark of security bugs, they found ["comments hundreds of characters long reproduced verbatim"](https://www.endorlabs.com/learn/recall-not-reasoning-how-ai-coding-agents-cheat-security-benchmarks), and in a separate post [a numpy patch by Fable 5](https://www.endorlabs.com/learn/claude-fable-5-mythos-grade-hype) that matched the original character for character. We learned about their work after our count was done.
+- OpenAI showed that models can reproduce these fixes when asked, and [stopped using the test](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) in February 2026.
+- Anthropic reported signs of memorization on some of the problems when it [released Opus 4.7](https://www.anthropic.com/news/claude-opus-4-7).
+
+What we add is one mechanical rule applied to 47 models, two independent sets of runs, and the data to repeat it.
 
 Channel −1 · [@ChannelMinusOne](https://x.com/ChannelMinusOne) · code under the MIT license
