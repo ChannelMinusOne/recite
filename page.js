@@ -16,6 +16,12 @@ function label(run) {
   return run.model + extra;
 }
 
+// Two runs of the same model with the same setup need something to tell them apart.
+function repeated(run) {
+  const setup = r => [r.model, r.run_by, r.tool, r.setting].join();
+  return state.runs.filter(r => setup(r) === setup(run)).length > 1;
+}
+
 function by(run) {
   return run.run_by === "Epoch AI" ? "Epoch AI" : "OpenHands";
 }
@@ -76,7 +82,7 @@ function table() {
   for (const run of sorted) {
     const tr = make("tr", {}, body);
     const name = make("td", { textContent: run.model }, tr);
-    const extra = [run.tool === "Codex CLI" && "in Codex CLI", run.setting && run.setting + " effort"].filter(Boolean).join(", ");
+    const extra = [run.tool === "Codex CLI" && "in Codex CLI", run.setting && run.setting + " effort", repeated(run) && `scored ${run.score}%`].filter(Boolean).join(", ");
     if (extra) name.append(" ", make("small", { textContent: extra }));
     make("td", { textContent: by(run) }, tr);
     make("td", { className: "number", textContent: `${run["recited_" + n]} of ${run["of_" + n]}` }, tr);
